@@ -1,0 +1,7 @@
+type;id;experimentId;runId;name;description;ownerUsername;createdAt;updatedAt;param;value;unit;comment;operatorName
+EXPERIMENT;1;;;xdfgty;edfr3;SYSTEM;2026-04-15T13:27:21.250705400Z;2026-04-15T13:28:18.265055Z;;;;;
+EXPERIMENT;2;;;a32ex;4rxcty u;SYSTEM;2026-04-15T13:27:28.205054700Z;2026-04-15T13:27:28.205054700Z;;;;;
+RUN;1;1;;rvb;;erd3g;2026-04-15T13:28:49.207512100Z;;;;;;
+RUN;2;1;;3gcg;;g5tcv;2026-04-15T13:29:10.059203200Z;;;;;;
+RESULT;1;;1;;;SYSTEM;2026-04-15T13:30:36.206045600Z;;PH;6.0;fveyrb;eqfvjk;
+RESULT;2;;1;;;SYSTEM;2026-04-15T13:31:19.094020300Z;;NITRATE;6778.0;vk;dc3c;
