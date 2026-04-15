@@ -38,7 +38,8 @@ public class RunResultManager {
                 .collect(Collectors.toList());
     }
 
-    public List<RunResult> getByExperiment(long experimentId, RunManager runManager) {
+    // Получить все результаты эксперимента (по id эксперимента)
+    public List<RunResult> getByExperiment(long experimentId) {
         return runManager.getByExperiment(experimentId).stream()
                 .flatMap(run -> getByRun(run.getId()).stream())
                 .collect(Collectors.toList());
@@ -59,9 +60,9 @@ public class RunResultManager {
         results.remove(id);
     }
 
-    public Map<MeasurementParam, Summary> getSummaryByExperiment(long experimentId, RunManager runManager) {
-        List<RunResult> expResults = getByExperiment(experimentId, runManager);
-
+    // Получить сводку по эксперименту (min/max/avg по каждому параметру)
+    public Map<MeasurementParam, Summary> getSummaryByExperiment(long experimentId) {
+        List<RunResult> expResults = getByExperiment(experimentId);
         return expResults.stream()
                 .collect(Collectors.groupingBy(
                         RunResult::getParam,

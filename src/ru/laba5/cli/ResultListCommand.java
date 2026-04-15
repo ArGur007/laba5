@@ -2,16 +2,20 @@ package ru.laba5.cli;
 
 import ru.laba5.domain.Run;
 import ru.laba5.domain.RunResult;
+import ru.laba5.service.RunManager;
+import ru.laba5.service.RunResultManager;
 
 import java.util.List;
 import java.util.Scanner;
 
 public class ResultListCommand implements Command {
-    private final CollectionManager manager;
+    private final RunManager runManager;
+    private final RunResultManager resultManager;
     private final Scanner scanner;
 
-    public ResultListCommand(CollectionManager manager, Scanner scanner) {
-        this.manager = manager;
+    public ResultListCommand(RunManager runManager, RunResultManager resultManager, Scanner scanner) {
+        this.runManager = runManager;
+        this.resultManager = resultManager;
         this.scanner = scanner;
     }
 
@@ -27,13 +31,13 @@ public class ResultListCommand implements Command {
             return;
         }
 
-        Run run = manager.findRunById(runId);
+        Run run = runManager.findById(runId);
         if (run == null) {
             System.out.println("Запуск #" + runId + " не найден");
             return;
         }
 
-        List<RunResult> results = manager.getResultsByRun(runId);
+        List<RunResult> results = resultManager.getByRun(runId);
 
         if (results.isEmpty()) {
             System.out.println("Результатов нет");

@@ -4,14 +4,20 @@ import Validation.InputReader;
 import ru.laba5.domain.MeasurementParam;
 import ru.laba5.domain.Run;
 import ru.laba5.domain.RunResult;
+import ru.laba5.service.RunManager;
+import ru.laba5.service.RunResultManager;
+
+import java.util.List;
 
 public class ResultAddCommand implements Command {
-    private final CollectionManager manager;
+    private final RunManager runManager;
+    private final RunResultManager resultManager;
     private final InputReader reader;
     private final String currentUser;
 
-    public ResultAddCommand(CollectionManager manager, InputReader reader, String currentUser) {
-        this.manager = manager;
+    public ResultAddCommand(RunManager runManager, RunResultManager resultManager, InputReader reader, String currentUser) {
+        this.runManager = runManager;
+        this.resultManager = resultManager;
         this.reader = reader;
         this.currentUser = currentUser;
     }
@@ -21,7 +27,7 @@ public class ResultAddCommand implements Command {
         long runId;
         while (true) {
             runId = reader.readLong("run_id: ");
-            Run run = manager.findRunById(runId);
+            Run run = runManager.findById(runId);
             if (run != null) break;
             System.out.println("Запуск #" + runId + " не найден");
         }
@@ -41,9 +47,9 @@ public class ResultAddCommand implements Command {
         String unit = reader.readNonEmpty("Единицы: ");
         String comment = reader.readString("Комментарий: ");
 
-        long resultId = manager.getNextResultId();
+        long resultId = resultManager.getNextId();
         RunResult result = new RunResult(resultId, runId, param, value, unit, comment, currentUser);
-        manager.addResult(result);
+        resultManager.add(result);
         System.out.println("OK result_id=" + resultId);
     }
 }

@@ -1,15 +1,16 @@
 package ru.laba5.cli;
 
 import ru.laba5.domain.Experiment;
+import ru.laba5.service.ExperimentManager;
 
 import java.util.List;
 
 public class ExpListCommand implements Command {
-    private final CollectionManager manager;
+    private final ExperimentManager experimentManager;
     private final String currentOwner;
 
-    public ExpListCommand(CollectionManager manager, String currentOwner) {
-        this.manager = manager;
+    public ExpListCommand(ExperimentManager experimentManager, String currentOwner) {
+        this.experimentManager = experimentManager;
         this.currentOwner = currentOwner;
     }
 
@@ -17,10 +18,10 @@ public class ExpListCommand implements Command {
     public void execute(List<String> args) {
         List<Experiment> list;
         if (args.contains("--mine")) {
-            list = manager.getExperimentsByOwner(currentOwner);
+            list = experimentManager.getByOwner(currentOwner);
             System.out.println("\n--- Ваши эксперименты (оператор: " + currentOwner + ") ---");
         } else {
-            list = manager.getAllExperiments();
+            list = experimentManager.getAll();
             System.out.println("\n--- Список всех экспериментов ---");
         }
 

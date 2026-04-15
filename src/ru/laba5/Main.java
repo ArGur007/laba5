@@ -2,15 +2,20 @@ package ru.laba5;
 
 import ru.laba5.cli.CommandRegistry;
 import ru.laba5.cli.HelpCommand;
+import ru.laba5.service.ExperimentManager;
+import ru.laba5.service.RunManager;
+import ru.laba5.service.RunResultManager;
 
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        CollectionManager manager = new CollectionManager();
-        Scanner scanner = new Scanner(System.in);
+        ExperimentManager experimentManager = new ExperimentManager();
+        RunManager runManager = new RunManager(experimentManager);
+        RunResultManager resultManager = new RunResultManager(runManager);
 
+        Scanner scanner = new Scanner(System.in);
 
         System.out.println("=".repeat(60));
         System.out.println("  ИНФОХИМИЯ: СИСТЕМА УПРАВЛЕНИЯ ЭКСПЕРИМЕНТАМИ");
@@ -22,7 +27,7 @@ public class Main {
             owner = "SYSTEM";
         }
 
-        CommandRegistry registry = new CommandRegistry(manager, scanner, owner);
+        CommandRegistry registry = new CommandRegistry(experimentManager, runManager, resultManager, scanner, owner);
 
         System.out.println("\nЗдравствуйте, " + owner + "!");
         new HelpCommand().execute(new ArrayList<>());

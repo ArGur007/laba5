@@ -1,17 +1,21 @@
 package ru.laba5.cli;
 
 import ru.laba5.domain.Run;
+import ru.laba5.service.ExperimentManager;
+import ru.laba5.service.RunManager;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Scanner;
 
 public class RunListCommand implements Command {
-    private final CollectionManager manager;
+    private final ExperimentManager experimentManager;
+    private final RunManager runManager;
     private final Scanner scanner;
 
-    public RunListCommand(CollectionManager manager, Scanner scanner) {
-        this.manager = manager;
+    public RunListCommand(ExperimentManager experimentManager, RunManager runManager, Scanner scanner) {
+        this.experimentManager = experimentManager;
+        this.runManager = runManager;
         this.scanner = scanner;
     }
 
@@ -27,16 +31,21 @@ public class RunListCommand implements Command {
             return;
         }
 
-        List<Run> runs = manager.getRunsByExperiment(expId);
+        if (experimentManager.findById(expId) == null) {
+            System.out.println("Эксперимент не найден");
+            return;
+        }
+
+        List<Run> runs = runManager.getByExperiment(expId);
         if (runs.isEmpty()) {
             System.out.println("Запусков для данного эксперимента нет");
             return;
         }
 
-        // Обработка флага --last N (пока не реализовано, можно добавить позже)
+        // Обработка флага --last N (опционально)
+        // Здесь можно добавить парсинг args
         System.out.println("\nID  Run name            Operator   Time");
         System.out.println("-".repeat(45));
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         for (Run r : runs) {
             System.out.printf("%-3d %-19s %-10s %s\n",
                     r.getId(),

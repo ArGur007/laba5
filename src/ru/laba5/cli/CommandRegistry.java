@@ -1,17 +1,28 @@
 package ru.laba5.cli;
 
 import Validation.InputReader;
+import ru.laba5.service.ExperimentManager;
+import ru.laba5.service.RunManager;
+import ru.laba5.service.RunResultManager;
 
 import java.util.*;
 
 public class CommandRegistry {
     private final Map<String, Command> commands = new HashMap<>();
-    private final CollectionManager manager;
+    private final ExperimentManager experimentManager;
+    private final RunManager runManager;
+    private final RunResultManager resultManager;
     private final Scanner scanner;
     private final String currentUser;
 
-    public CommandRegistry(CollectionManager manager, Scanner scanner, String currentUser) {
-        this.manager = manager;
+    public CommandRegistry(ExperimentManager experimentManager,
+                           RunManager runManager,
+                           RunResultManager resultManager,
+                           Scanner scanner,
+                           String currentUser) {
+        this.experimentManager = experimentManager;
+        this.runManager = runManager;
+        this.resultManager = resultManager;
         this.scanner = scanner;
         this.currentUser = currentUser;
         registerCommands();
@@ -21,16 +32,16 @@ public class CommandRegistry {
         InputReader reader = new InputReader(scanner);
 
         commands.put("help", new HelpCommand());
-        commands.put("exp_create", new ExpCreateCommand(manager, reader, currentUser));
-        commands.put("exp_list", new ExpListCommand(manager, currentUser));
-        commands.put("exp_show", new ExpShowCommand(manager, scanner));
-        commands.put("exp_update", new ExpUpdateCommand(manager, reader, currentUser));
-        commands.put("run_add", new RunCreateCommand(manager, reader, currentUser));
-        commands.put("run_list", new RunListCommand(manager, scanner));
-        commands.put("run_show", new RunShowCommand(manager, scanner));
-        commands.put("res_add", new ResultAddCommand(manager, reader, currentUser));
-        commands.put("res_list", new ResultListCommand(manager, scanner));
-        commands.put("exp_summary", new ExpSummaryCommand(manager, scanner));
+        commands.put("exp_create", new ExpCreateCommand(experimentManager, reader, currentUser));
+        commands.put("exp_list", new ExpListCommand(experimentManager, currentUser));
+        commands.put("exp_show", new ExpShowCommand(experimentManager, runManager, scanner));
+        commands.put("exp_update", new ExpUpdateCommand(experimentManager, reader, currentUser));
+        commands.put("run_add", new RunCreateCommand(experimentManager, runManager, reader, currentUser));
+        commands.put("run_list", new RunListCommand(experimentManager, runManager, scanner));
+        commands.put("run_show", new RunShowCommand(runManager, resultManager, scanner));
+        commands.put("res_add", new ResultAddCommand(runManager, resultManager, reader, currentUser));
+        commands.put("res_list", new ResultListCommand(runManager, resultManager, scanner));
+        commands.put("exp_summary", new ExpSummaryCommand(experimentManager, resultManager, scanner));
     }
 
     public void execute(String input) {
@@ -39,13 +50,9 @@ public class CommandRegistry {
         String[] parts = input.trim().split("\\s+", 2);
         String cmdName = parts[0].toLowerCase();
 
-        // Парсим аргументы
         List<String> args = new ArrayList<>();
         if (parts.length > 1) {
-            String argsStr = parts[1];
-            // Разбиваем аргументы с учётом кавычек (если нужны будут)
-            // Пока просто разбиваем по пробелам
-            args = Arrays.asList(argsStr.split("\\s+"));
+            args = Arrays.asList(parts[1].split("\\s+"));
         }
 
         Command cmd = commands.get(cmdName);

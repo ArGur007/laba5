@@ -1,17 +1,21 @@
 package ru.laba5.cli;
 
 import ru.laba5.domain.MeasurementParam;
+import ru.laba5.service.ExperimentManager;
+import ru.laba5.service.RunResultManager;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
 public class ExpSummaryCommand implements Command {
-    private final CollectionManager manager;
+    private final ExperimentManager experimentManager;
+    private final RunResultManager resultManager;
     private final Scanner scanner;
 
-    public ExpSummaryCommand(CollectionManager manager, Scanner scanner) {
-        this.manager = manager;
+    public ExpSummaryCommand(ExperimentManager experimentManager, RunResultManager resultManager, Scanner scanner) {
+        this.experimentManager = experimentManager;
+        this.resultManager = resultManager;
         this.scanner = scanner;
     }
 
@@ -27,19 +31,19 @@ public class ExpSummaryCommand implements Command {
             return;
         }
 
-        if (manager.findExperimentById(expId) == null) {
+        if (experimentManager.findById(expId) == null) {
             System.out.println("Эксперимент не найден");
             return;
         }
 
-        Map<MeasurementParam, CollectionManager.Summary> summary = manager.getExperimentSummary(expId);
+        Map<MeasurementParam, RunResultManager.Summary> summary = resultManager.getSummaryByExperiment(expId);
         if (summary.isEmpty()) {
             System.out.println("Нет данных для анализа");
             return;
         }
 
         System.out.println("Сводка по эксперименту #" + expId + ":");
-        for (Map.Entry<MeasurementParam, CollectionManager.Summary> entry : summary.entrySet()) {
+        for (Map.Entry<MeasurementParam, RunResultManager.Summary> entry : summary.entrySet()) {
             System.out.println(entry.getKey() + ": " + entry.getValue());
         }
     }

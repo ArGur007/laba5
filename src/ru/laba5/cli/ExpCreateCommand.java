@@ -2,16 +2,17 @@ package ru.laba5.cli;
 
 import Validation.InputReader;
 import ru.laba5.domain.Experiment;
+import ru.laba5.service.ExperimentManager;
 
 import java.util.List;
 
 public class ExpCreateCommand implements Command {
-    private final CollectionManager manager;
+    private final ExperimentManager experimentManager;
     private final InputReader reader;
     private final String currentUser;
 
-    public ExpCreateCommand(CollectionManager manager, InputReader reader, String currentUser) {
-        this.manager = manager;
+    public ExpCreateCommand(ExperimentManager experimentManager, InputReader reader, String currentUser) {
+        this.experimentManager = experimentManager;
         this.reader = reader;
         this.currentUser = currentUser;
     }
@@ -21,9 +22,9 @@ public class ExpCreateCommand implements Command {
         String name = reader.readNonEmpty("Название: ");
         String description = reader.readString("Описание: ");
 
-        long id = manager.getNextExperimentId();
+        long id = experimentManager.getNextId();
         Experiment exp = new Experiment(id, name, description, currentUser);
-        manager.addExperiment(exp);
+        experimentManager.add(exp);
         System.out.println("OK exp_id=" + id);
     }
 }

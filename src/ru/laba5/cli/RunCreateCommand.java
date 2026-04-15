@@ -2,14 +2,20 @@ package ru.laba5.cli;
 
 import Validation.InputReader;
 import ru.laba5.domain.Run;
+import ru.laba5.service.ExperimentManager;
+import ru.laba5.service.RunManager;
+
+import java.util.List;
 
 public class RunCreateCommand implements Command {
-    private final CollectionManager manager;
+    private final ExperimentManager experimentManager;
+    private final RunManager runManager;
     private final InputReader reader;
     private final String currentUser;
 
-    public RunCreateCommand(CollectionManager manager, InputReader reader, String currentUser) {
-        this.manager = manager;
+    public RunCreateCommand(ExperimentManager experimentManager, RunManager runManager, InputReader reader, String currentUser) {
+        this.experimentManager = experimentManager;
+        this.runManager = runManager;
         this.reader = reader;
         this.currentUser = currentUser;
     }
@@ -19,7 +25,7 @@ public class RunCreateCommand implements Command {
         long expId;
         while (true) {
             expId = reader.readLong("experiment_id: ");
-            if (manager.findExperimentById(expId) != null) break;
+            if (experimentManager.findById(expId) != null) break;
             System.out.println("Эксперимент #" + expId + " не найден");
         }
 
@@ -27,9 +33,9 @@ public class RunCreateCommand implements Command {
         String operator = reader.readString("Operator [" + currentUser + "]: ");
         if (operator.isEmpty()) operator = currentUser;
 
-        long runId = manager.getNextRunId();
+        long runId = runManager.getNextId();
         Run run = new Run(runId, expId, name, operator);
-        manager.addRun(run);
+        runManager.add(run);
         System.out.println("OK run_id=" + runId);
     }
 }

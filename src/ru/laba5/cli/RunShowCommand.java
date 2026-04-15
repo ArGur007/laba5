@@ -2,16 +2,20 @@ package ru.laba5.cli;
 
 import ru.laba5.domain.Run;
 import ru.laba5.domain.RunResult;
+import ru.laba5.service.RunManager;
+import ru.laba5.service.RunResultManager;
 
 import java.util.List;
 import java.util.Scanner;
 
 public class RunShowCommand implements Command {
-    private final CollectionManager manager;
+    private final RunManager runManager;
+    private final RunResultManager resultManager;
     private final Scanner scanner;
 
-    public RunShowCommand(CollectionManager manager, Scanner scanner) {
-        this.manager = manager;
+    public RunShowCommand(RunManager runManager, RunResultManager resultManager, Scanner scanner) {
+        this.runManager = runManager;
+        this.resultManager = resultManager;
         this.scanner = scanner;
     }
 
@@ -27,7 +31,7 @@ public class RunShowCommand implements Command {
             return;
         }
 
-        Run run = manager.findRunById(runId);
+        Run run = runManager.findById(runId);
         if (run == null) {
             System.out.println("Запуск не найден");
             return;
@@ -38,7 +42,7 @@ public class RunShowCommand implements Command {
         System.out.println("Оператор: " + run.getOperatorName() + " | Время: " + run.getCreatedAt());
         System.out.println("-".repeat(60));
 
-        List<RunResult> results = run.getResults();
+        List<RunResult> results = resultManager.getByRun(runId);
         if (results.isEmpty()) {
             System.out.println("Результатов нет");
         } else {
