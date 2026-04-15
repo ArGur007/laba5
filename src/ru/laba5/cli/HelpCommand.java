@@ -20,6 +20,8 @@ public class HelpCommand implements Command {
         System.out.println("res_list <run_id>           - список результатов");
         System.out.println("exp_summary <experiment_id> - сводка по параметрам");
         System.out.println("exit                         - выход");
+        System.out.println("save <path>                 - сохранить данные в CSV файл");
+        System.out.println("load <path>                 - загрузить данные из CSV файла");
         System.out.println("=".repeat(50));
     }
 }
