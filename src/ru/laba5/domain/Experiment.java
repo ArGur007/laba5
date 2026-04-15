@@ -17,6 +17,10 @@ public final class Experiment {
     public static final int MAX_OWNER_LENGTH = 64;
 
     public Experiment(long id, String name, String description, String ownerUsername) {
+        this(id, name,description, ownerUsername, Instant.now(),Instant.now());
+    }
+
+    public Experiment(long id, String name, String description, String ownerUsername, Instant createdAt, Instant updatedAt) {
         validateId(id);
         validateName(name);
         validateDescription(description);
@@ -26,18 +30,22 @@ public final class Experiment {
         this.name = name.trim();
         this.description = description != null ? description.trim() : "";
         this.ownerUsername = ownerUsername != null ? ownerUsername.trim() : "SYSTEM";
-        this.createdAt = Instant.now();
-        this.updatedAt = this.createdAt;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt != null? updatedAt : Instant.now();
+        validateName(this.name);
+        validateDescription(this.description);
+        validateOwnerUsername(this.ownerUsername);
     }
+
 
     public Experiment updateName(String newName) {
         validateName(newName);
-        return new Experiment(id, newName.trim(), description, ownerUsername);
+        return new Experiment(id, newName.trim(), description, ownerUsername, this.createdAt, Instant.now());
     }
 
     public Experiment updateDescription(String newDescription) {
         validateDescription(newDescription);
-        return new Experiment(id, name, newDescription != null ? newDescription.trim() : "", ownerUsername);
+        return new Experiment(id, name, newDescription != null ? newDescription.trim() : "", ownerUsername, this.createdAt, Instant.now());
     }
 
     public List<Run> getRuns() {

@@ -4,6 +4,7 @@ import Validation.InputReader;
 import ru.laba5.service.ExperimentManager;
 import ru.laba5.service.RunManager;
 import ru.laba5.service.RunResultManager;
+import ru.laba5.storage.CsvStorage;
 
 import java.util.*;
 
@@ -42,6 +43,9 @@ public class CommandRegistry {
         commands.put("res_add", new ResultAddCommand(runManager, resultManager, reader, currentUser));
         commands.put("res_list", new ResultListCommand(runManager, resultManager, scanner));
         commands.put("exp_summary", new ExpSummaryCommand(experimentManager, resultManager, scanner));
+        CsvStorage storage = new CsvStorage();
+        commands.put("save", new SaveCommand(experimentManager, runManager, resultManager, storage));
+        commands.put("load", new LoadCommand(experimentManager, runManager, resultManager, storage));
     }
 
     public void execute(String input) {

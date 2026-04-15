@@ -99,4 +99,7 @@ public class RunResultManager {
             return String.format("count=%d min=%.2f max=%.2f avg=%.2f", count, min, max, avg);
         }
     }
+    public void clear() {
+        results.clear(); // или runs, results соответственно
+    }
 }

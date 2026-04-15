@@ -5,7 +5,10 @@ import ru.laba5.cli.HelpCommand;
 import ru.laba5.service.ExperimentManager;
 import ru.laba5.service.RunManager;
 import ru.laba5.service.RunResultManager;
+import ru.laba5.storage.CsvStorage;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -14,6 +17,24 @@ public class Main {
         ExperimentManager experimentManager = new ExperimentManager();
         RunManager runManager = new RunManager(experimentManager);
         RunResultManager resultManager = new RunResultManager(runManager);
+
+        if (args.length >= 2 && args[0].equals("--load")) {
+            Path loadPath = Paths.get(args[1]);
+            try {
+                CsvStorage storage = new CsvStorage();
+                CsvStorage.DataContainer data = storage.load(loadPath);
+                experimentManager.clear();
+                runManager.clear();
+                resultManager.clear();
+                data.experiments.values().forEach(experimentManager::add);
+                data.runs.values().forEach(runManager::add);
+                data.results.values().forEach(resultManager::add);
+                System.out.println("Автоматическая загрузка из " + loadPath);
+            } catch (Exception e) {
+                System.out.println("Не удалось загрузить файл: " + e.getMessage());
+                System.out.println("Продолжаем с пустыми данными.");
+            }
+        }
 
         Scanner scanner = new Scanner(System.in);
 

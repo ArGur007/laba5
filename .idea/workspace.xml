@@ -4,20 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4f41f0f4-a3c5-4041-8799-95fdd73487c0" name="Changes" comment="причесали">
+    <list default="true" id="4f41f0f4-a3c5-4041-8799-95fdd73487c0" name="Changes" comment="исправили все команды: после удаления CollectionManager появилось 3 Manager для каждой сущности, теперь каждая команда вызывает свой Manager">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ru/laba5/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ru/laba5/cli/CommandRegistry.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/cli/CommandRegistry.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ru/laba5/cli/ExpCreateCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/cli/ExpCreateCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ru/laba5/cli/ExpListCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/cli/ExpListCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ru/laba5/cli/ExpShowCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/cli/ExpShowCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ru/laba5/cli/ExpSummaryCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/cli/ExpSummaryCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ru/laba5/cli/ExpUpdateCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/cli/ExpUpdateCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ru/laba5/cli/ResultAddCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/cli/ResultAddCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ru/laba5/cli/ResultListCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/cli/ResultListCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ru/laba5/cli/RunCreateCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/cli/RunCreateCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ru/laba5/cli/RunListCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/cli/RunListCommand.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ru/laba5/cli/RunShowCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/cli/RunShowCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ru/laba5/domain/Experiment.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/domain/Experiment.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ru/laba5/domain/Run.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/domain/Run.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ru/laba5/domain/RunResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/domain/RunResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ru/laba5/service/ExperimentManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/service/ExperimentManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ru/laba5/service/RunManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/service/RunManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ru/laba5/service/RunResultManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/service/RunResultManager.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -136,7 +131,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774082228730</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="исправили все команды: после удаления CollectionManager появилось 3 Manager для каждой сущности, теперь каждая команда вызывает свой Manager">
+      <option name="closed" value="true" />
+      <created>1776238048292</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1776238048292</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -153,6 +156,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Добавили недостающие классы" />
     <MESSAGE value="причесали" />
-    <option name="LAST_COMMIT_MESSAGE" value="причесали" />
+    <MESSAGE value="исправили все команды: после удаления CollectionManager появилось 3 Manager для каждой сущности, теперь каждая команда вызывает свой Manager" />
+    <option name="LAST_COMMIT_MESSAGE" value="исправили все команды: после удаления CollectionManager появилось 3 Manager для каждой сущности, теперь каждая команда вызывает свой Manager" />
   </component>
 </project>

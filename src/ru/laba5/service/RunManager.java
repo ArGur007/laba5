@@ -55,4 +55,8 @@ public class RunManager {
     public boolean exists(long id) {
         return runs.containsKey(id);
     }
+
+    public void clear() {
+        runs.clear(); // или runs, results соответственно
+    }
 }

@@ -47,4 +47,8 @@ public class ExperimentManager {
     public boolean exists(long id) {
         return experiments.containsKey(id);
     }
+
+    public void clear() {
+        experiments.clear(); // или runs, results соответственно
+    }
 }

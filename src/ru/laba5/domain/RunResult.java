@@ -17,14 +17,12 @@ public final class RunResult {
 
     public RunResult(long id, long runId, MeasurementParam param, double value,
                      String unit, String comment, String ownerUsername) {
+        this(id, runId, param, value, unit, comment, ownerUsername, Instant.now());
+    }
 
-        validateId(id);
-        validateRunId(runId);
-        validateParam(param);
-        validateValue(value);
-        validateUnit(unit);
-        validateComment(comment);
-        validateOwner(ownerUsername);
+
+    public RunResult(long id, long runId, MeasurementParam param, double value,
+                     String unit, String comment, String ownerUsername, Instant createdAt) {
 
         this.id = id;
         this.runId = runId;
@@ -33,7 +31,14 @@ public final class RunResult {
         this.unit = unit != null ? unit.trim() : "unit";
         this.comment = comment != null ? comment.trim() : "";
         this.ownerUsername = ownerUsername != null ? ownerUsername.trim() : "SYSTEM";
-        this.createdAt = Instant.now();
+        this.createdAt = createdAt;
+        validateId(id);
+        validateRunId(runId);
+        validateParam(param);
+        validateValue(value);
+        validateUnit(this.unit);
+        validateComment(this.comment);
+        validateOwner(this.ownerUsername);
     }
 
     public long getId() { return id; }

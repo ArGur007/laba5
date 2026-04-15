@@ -14,22 +14,25 @@ public final class Run {
     public static final int MAX_NAME_LENGTH = 128;
     public static final int MAX_OPERATOR_LENGTH = 64;
 
-    public Run(long id, long experimentId, String name, String operatorName) {
-        validateId(id);
-        validateExperimentId(experimentId);
-        validateName(name);
-        validateOperatorName(operatorName);
+    public Run(long id, long experimentId, String name, String operatorName){
+        this(id, experimentId, name, operatorName, Instant.now());
+    }
 
+    public Run(long id, long experimentId, String name, String operatorName, Instant createdAt) {
         this.id = id;
         this.experimentId = experimentId;
         this.name = name.trim();
         this.operatorName = operatorName != null ? operatorName.trim() : "SYSTEM";
-        this.createdAt = Instant.now();
+        this.createdAt = createdAt;
+        validateId(id);
+        validateExperimentId(experimentId);
+        validateName(this.name);
+        validateOperatorName(this.operatorName);
     }
 
     public Run updateName(String newName) {
         validateName(newName);
-        return new Run(id, experimentId, newName, operatorName);
+        return new Run(id, experimentId, newName, operatorName, this.createdAt);
     }
 
     public List<RunResult> getResults() {
