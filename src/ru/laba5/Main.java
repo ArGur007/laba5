@@ -29,6 +29,12 @@ public class Main {
                 data.experiments.values().forEach(experimentManager::add);
                 data.runs.values().forEach(runManager::add);
                 data.results.values().forEach(resultManager::add);
+
+                // СИНХРОНИЗИРУЕМ ГЕНЕРАТОРЫ ID
+                experimentManager.syncIdGenerator();
+                runManager.syncIdGenerator();
+                resultManager.syncIdGenerator();
+
                 System.out.println("Автоматическая загрузка из " + loadPath);
             } catch (Exception e) {
                 System.out.println("Не удалось загрузить файл: " + e.getMessage());

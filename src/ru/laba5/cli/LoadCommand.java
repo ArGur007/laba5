@@ -32,26 +32,33 @@ public class LoadCommand implements Command {
             System.out.println("Ошибка: укажите путь к файлу. Пример: load data.csv");
             return;
         }
+
         Path path = Paths.get(args.get(0));
+
         try {
+            // 1. Загружаем данные из файла во временные коллекции
             CsvStorage.DataContainer data = storage.load(path);
-            // Заменяем данные в менеджерах (предварительно очистив)
-            // Для этого добавим методы clear() и replaceAll() в менеджеры (см. ниже)
+
+            // 2. ОЧИЩАЕМ существующие данные (только один раз и в самом начале!)
             experimentManager.clear();
             runManager.clear();
             resultManager.clear();
-            for (Experiment exp : data.experiments.values()) {
-                experimentManager.add(exp);
-            }
-            for (Run run : data.runs.values()) {
-                runManager.add(run);
-            }
-            for (RunResult result : data.results.values()) {
-                resultManager.add(result);
-            }
+
+            // 3. Добавляем загруженные данные
+            data.experiments.values().forEach(experimentManager::add);
+            data.runs.values().forEach(runManager::add);
+            data.results.values().forEach(resultManager::add);
+
+            // 4. Синхронизируем генераторы ID
+            experimentManager.syncIdGenerator();
+            runManager.syncIdGenerator();
+            resultManager.syncIdGenerator();
+
             System.out.println("Данные загружены из " + path.toAbsolutePath());
+
         } catch (Exception e) {
             System.out.println("Ошибка загрузки: " + e.getMessage());
+            // Данные не заменяются, старые остаются в памяти
         }
     }
 }

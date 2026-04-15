@@ -6,7 +6,13 @@
   <component name="ChangeListManager">
     <list default="true" id="4f41f0f4-a3c5-4041-8799-95fdd73487c0" name="Changes" comment="исправлен CsvStorage">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ru/laba5/storage/CsvStorage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/storage/CsvStorage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Laba5/ru/laba5/storage/CsvStorage.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Laba5/ru/laba5/storage/CsvStorage.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ru/laba5/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ru/laba5/cli/LoadCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/cli/LoadCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ru/laba5/service/ExperimentManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/service/ExperimentManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ru/laba5/service/IdGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/service/IdGenerator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ru/laba5/service/RunManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/service/RunManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ru/laba5/service/RunResultManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/service/RunResultManager.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -156,7 +162,15 @@
       <option name="project" value="LOCAL" />
       <updated>1776258818410</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="исправлен CsvStorage">
+      <option name="closed" value="true" />
+      <created>1776260231551</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1776260231551</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">

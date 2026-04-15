@@ -100,6 +100,14 @@ public class RunResultManager {
         }
     }
     public void clear() {
-        results.clear(); // или runs, results соответственно
+        results.clear();
     }
+
+    public void syncIdGenerator() {
+        long maxId = results.keySet().stream()
+                .max(Long::compareTo)
+                .orElse(0L);
+        idGenerator.syncWithMaxId(maxId);
+    }
+
 }

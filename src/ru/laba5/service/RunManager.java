@@ -57,6 +57,14 @@ public class RunManager {
     }
 
     public void clear() {
-        runs.clear(); // или runs, results соответственно
+        runs.clear();
     }
+
+    public void syncIdGenerator() {
+        long maxId = runs.keySet().stream()
+                .max(Long::compareTo)
+                .orElse(0L);
+        idGenerator.syncWithMaxId(maxId);
+    }
+
 }

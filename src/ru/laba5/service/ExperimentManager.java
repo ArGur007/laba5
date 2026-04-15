@@ -51,4 +51,12 @@ public class ExperimentManager {
     public void clear() {
         experiments.clear(); // или runs, results соответственно
     }
+
+    public void syncIdGenerator() {
+        long maxId = experiments.keySet().stream()
+                .max(Long::compareTo)
+                .orElse(0L);
+        idGenerator.syncWithMaxId(maxId);
+    }
+
 }
