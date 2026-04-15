@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4f41f0f4-a3c5-4041-8799-95fdd73487c0" name="Changes" comment="выполнен этап 3">
+    <list default="true" id="4f41f0f4-a3c5-4041-8799-95fdd73487c0" name="Changes" comment="исправлен CsvStorage">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ru/laba5/cli/HelpCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/cli/HelpCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ru/laba5/storage/CsvStorage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ru/laba5/storage/CsvStorage.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -148,7 +148,15 @@
       <option name="project" value="LOCAL" />
       <updated>1776257334204</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="в этапе 3 команды дописаны в Help">
+      <option name="closed" value="true" />
+      <created>1776258818410</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1776258818410</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -167,6 +175,8 @@
     <MESSAGE value="причесали" />
     <MESSAGE value="исправили все команды: после удаления CollectionManager появилось 3 Manager для каждой сущности, теперь каждая команда вызывает свой Manager" />
     <MESSAGE value="выполнен этап 3" />
-    <option name="LAST_COMMIT_MESSAGE" value="выполнен этап 3" />
+    <MESSAGE value="в этапе 3 команды дописаны в Help" />
+    <MESSAGE value="исправлен CsvStorage" />
+    <option name="LAST_COMMIT_MESSAGE" value="исправлен CsvStorage" />
   </component>
 </project>

@@ -9,7 +9,7 @@ import java.io.*;
         import java.nio.file.*;
         import java.time.Instant;
 import java.util.*;
-        import java.util.stream.Collectors;
+
 
 /**
  * Хранилище для работы с CSV файлами.
@@ -71,7 +71,7 @@ public class CsvStorage {
             throw new IllegalArgumentException("Файл пуст");
         }
         // Проверяем заголовок
-        if (!lines.get(0).equals(HEADER)) {
+        if (!lines.getFirst().equals(HEADER)) {
             throw new IllegalArgumentException("Неверный формат заголовка");
         }
 
@@ -139,14 +139,18 @@ public class CsvStorage {
         return String.join(DELIMITER,
                 "EXPERIMENT",
                 String.valueOf(exp.getId()),
-                "", // experimentId (не используется)
-                "", // runId
+                "",  // experimentId (не используется)
+                "",  // runId (не используется)
                 escape(exp.getName()),
                 escape(exp.getDescription()),
                 escape(exp.getOwnerUsername()),
                 exp.getCreatedAt().toString(),
                 exp.getUpdatedAt().toString(),
-                "", "", "", "", "" // параметры для RunResult
+                "",  // param
+                "",  // value
+                "",  // unit
+                "",  // comment
+                ""   // operatorName
         );
     }
 
@@ -155,13 +159,17 @@ public class CsvStorage {
                 "RUN",
                 String.valueOf(run.getId()),
                 String.valueOf(run.getExperimentId()),
-                "", // runId
+                "",  // runId
                 escape(run.getName()),
-                "", // description
+                "",  // description
                 escape(run.getOperatorName()),
                 run.getCreatedAt().toString(),
-                "", // updatedAt
-                "", "", "", "", ""
+                "",  // updatedAt
+                "",  // param
+                "",  // value
+                "",  // unit
+                "",  // comment
+                ""   // operatorName (уже есть в поле operatorName выше? Нет, это другое)
         );
     }
 
@@ -169,18 +177,18 @@ public class CsvStorage {
         return String.join(DELIMITER,
                 "RESULT",
                 String.valueOf(result.getId()),
-                "", // experimentId
+                "",  // experimentId
                 String.valueOf(result.getRunId()),
-                "", // name
-                "", // description
+                "",  // name
+                "",  // description
                 escape(result.getOwnerUsername()),
                 result.getCreatedAt().toString(),
-                "", // updatedAt
+                "",  // updatedAt
                 result.getParam().name(),
                 String.valueOf(result.getValue()),
                 escape(result.getUnit()),
                 escape(result.getComment()),
-                ""
+                ""   // operatorName
         );
     }
 
